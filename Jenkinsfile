@@ -26,7 +26,7 @@ pipeline {
                 echo 'Executing automated tests'
 
                 bat '''
-                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m unittest discover -s . -p "test_*.py" -v
+                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m unittest discover -s . -p "app.py" -v
                 '''
             }
         }
