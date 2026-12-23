@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -5,6 +6,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
+                echo 'Checking out source code from GitHub'
                 checkout scm
             }
         }
@@ -12,31 +14,50 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m py_compile app.py'
+
+                bat '''
+                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m py_compile app.py
+                '''
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+
+                bat '''
+                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m unittest app
+                '''
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                echo 'Running Python application'
+
+                bat '''
+                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" app.py
+                '''
             }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully'
+            echo '======='
+            echo 'CI PIPELINE COMPLETED SUCCESSFULLY!'
+            echo '========'
         }
 
         failure {
-            echo 'CI Pipeline failed'
+            echo '========='
+            echo 'CI PIPELINE FAILED!'
+            echo 'Please check the Console Output.'
+            echo '=========='
+        }
+
+        always {
+            echo 'Jenkins Pipeline Execution Completed'
         }
     }
 }
