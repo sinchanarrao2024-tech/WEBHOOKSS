@@ -9,7 +9,7 @@ class TestApplication(unittest.TestCase):
         self.assertIsNotNone(app)
 
     def test_basic_operation(self):
-        self.assertEqual(2 + 4, 5)
+        self.assertEqual(2 + 3, 5)
 
 
 if __name__ == '__main__':
