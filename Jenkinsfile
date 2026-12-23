@@ -6,7 +6,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code from GitHub'
+                echo 'Checking out source code'
                 checkout scm
             }
         }
@@ -26,7 +26,7 @@ pipeline {
                 echo 'Executing automated tests'
 
                 bat '''
-                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m unittest app
+                "C:\\Users\\STUDENT\\AppData\\Local\\Python\\bin\\python.exe" -m unittest discover -s . -p "test_*.py" -v
                 '''
             }
         }
@@ -44,16 +44,12 @@ pipeline {
 
     post {
         success {
-            echo '======='
             echo 'CI PIPELINE COMPLETED SUCCESSFULLY!'
-            echo '========'
         }
 
         failure {
-            echo '========='
             echo 'CI PIPELINE FAILED!'
-            echo 'Please check the Console Output.'
-            echo '=========='
+            echo 'Check Console Output for errors.'
         }
 
         always {
