@@ -35,5 +35,5 @@ if __name__ == "__main__":
     print("Subtraction:", subtract(30, 10))
     print("Multiplication:", multiply(5, 4))
 
-    print("\nExecuting Automated Tests...\n")
+    print("\nExecuting Automated Tessssts...\n")
     unittest.main(argv=['first-arg-is-ignored'], exit=False)
